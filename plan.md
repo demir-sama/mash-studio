@@ -1,0 +1,30 @@
+# MASH | Studio portfolio: plan and skill log
+
+Kind: service portfolio for a creative studio (AI video creation, clipping, customer support).
+Stack: Vite + React 19 + TypeScript + Tailwind CSS 4 + Motion. Static build, deployed to Vercel.
+
+## Page plan
+1. Overview (hero): availability pill, MASH | Studio, positioning lines, pfp in a glass bezel, DM on X / Telegram / copy Discord. Below it, a three-card strip of the services.
+2. Services: vertical tab list (ARIA tabs, arrow keys) and a glass detail panel with deliverables, platforms, steps taken from the client chats, and the $25 per episode / 5 clips price.
+3. Proof of Work: segmented filter All (5) / Podcast Clipping (3) / Customer Support (2), glass cards with the five real client screenshots, and a full-screen lightbox (dialog) with prev/next, Escape, arrow keys and swipe.
+4. Connect: glass card with X, Telegram and click-to-copy Discord (mashmusclees), plus a glass toast.
+
+Content sources: Lee's bio lines, the handles Lee sent, and the five client screenshots. No invented metrics, client names or quotes.
+
+## Skills loaded and what each changed
+- apple-design: floating translucent nav that content scrolls under; glass material with a bright top edge (inset 0 1px 0 rgba(255,255,255,.28)); heavier glass on the nav, lightbox and connect card; system-like Geist with negative tracking on large headings and tight display leading; critically damped springs (bounce 0); reduced-motion, reduced-transparency and contrast fallbacks.
+- taste-skill: no invented reviews, quotes or figures; real client screenshots as the proof; buttons step on hover and press on click; no scroll-triggered fade-ins on sections; the hero enters once on load. Its "no caption under images" rule was set aside because the brief asks for context badges and captions on the proof cards. Its palette dealing was skipped because the brief fixes the palette from the pfp.
+- better-ui: hover styles only under (hover: hover); image outlines in pure white at 10%; concentric radii on the pfp bezel (outer radius = inner + padding); shadows for depth with a transparent border kept for forced-colors; overscroll-behavior: contain on the lightbox scroller; icons use currentColor.
+- better-motion: press scale 0.96 over 150ms; nav and filter indicators travel with a 0.4s bounce-0 spring; lightbox enters at modal timing; exits shorter than enters; copy-to-check icon cross-fade (scale 0.25 to 1, blur 4px, 300ms); transitions name their properties; MotionConfig reducedMotion="user".
+- better-accessibility: skip link; native button/a/dialog (showModal gives focus trap, Escape and inert background); focus returns to the card that opened the lightbox; :focus-visible ring in ivory; tablist with roving tabindex and arrow keys; filter buttons use aria-pressed with a polite status for the result count; a stable live region announces the copy toast; descriptive alt text transcribing each chat; no zoom limits in the viewport meta.
+- avoid-ai-writing: copy kept plain and factual, no hype words ("elevate", "seamless", "unlock"), no em-dash flourishes, no invented specifics. An early draft had a made-up three-step AI video workflow; it was replaced with "Good for: Brands, Creators, Launches", which comes from the brief.
+- deploy-to-vercel: checked project state and team (SAMA, sama-5806); deployed through the Vercel connector because the CLI is not logged in on the box.
+- verification-before-completion: npm run build, then headless Chrome screenshots at 1440x900 and 390x844, console error count, broken-image and overflow checks, lightbox keyboard test and copy-toast test before any deploy; live URL re-checked after deploy.
+
+## Fixes made during visual review
+- Hero taglines broke so the arrow sat alone on its line: the block rule also hit the nested arrow span. Fixed.
+- "Proof of Work" wrapped inside the nav pill: added nowrap.
+- Mobile bottom dock covered the hero buttons: smaller portrait and tighter hero spacing on phones.
+- The "View" chip covered message text at the bottom of screenshots: moved to the top-right.
+- Tall screenshots made the masonry very uneven: capped thumbnails at 520px with a bottom fade; the lightbox shows the full image.
+- Proof cards switched from CSS columns to a grid so the reading order runs left to right.
