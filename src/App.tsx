@@ -16,7 +16,7 @@ import {
   Sparkles,
   X as XIcon,
 } from 'lucide-react'
-import { clips, links, proofs } from './data'
+import { aiVideo, clips, links, proofs } from './data'
 import type { Category } from './data'
 
 /* ---------- Ambient background with pointer parallax ---------- */
@@ -398,6 +398,63 @@ const filters: { id: Filter; label: string }[] = [
   { id: 'support', label: 'Customer Support' },
 ]
 
+/* Pause every other video on the page when one starts playing */
+function useSinglePlayback() {
+  useEffect(() => {
+    const onPlay = (e: Event) => {
+      const target = e.target
+      if (!(target instanceof HTMLVideoElement)) return
+      document.querySelectorAll('video').forEach((v) => {
+        if (v !== target && !v.paused) v.pause()
+      })
+    }
+    document.addEventListener('play', onPlay, true)
+    return () => document.removeEventListener('play', onPlay, true)
+  }, [])
+}
+
+/* ---------- AI Video showcase ---------- */
+function AiVideoShowcase() {
+  return (
+    <div className="ai-video" aria-labelledby="ai-video-title">
+      <div className="sub-head">
+        <h3 id="ai-video-title" className="h3">AI Video</h3>
+        <span className="sub-rule" aria-hidden="true" />
+      </div>
+      <motion.article
+        className="cinema glass"
+        initial={{ opacity: 0, y: 18 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: '-60px' }}
+        transition={{ duration: 0.5, ease: [0.2, 0, 0, 1] }}
+      >
+        <div className="cinema-glow" aria-hidden="true" />
+        <div className="cinema-frame">
+          <video
+            controls
+            playsInline
+            preload="metadata"
+            poster={aiVideo.poster}
+            width={1280}
+            height={548}
+            aria-label={'AI video: ' + aiVideo.title}
+          >
+            <source src={aiVideo.src} type="video/mp4" />
+          </video>
+          <span className="clip-duration" aria-hidden="true">{aiVideo.duration}</span>
+        </div>
+        <div className="cinema-meta">
+          <div className="cinema-text">
+            <span className="badge badge-ai">{aiVideo.badge}</span>
+            <h4>{aiVideo.title}</h4>
+          </div>
+          <p>{aiVideo.summary}</p>
+        </div>
+      </motion.article>
+    </div>
+  )
+}
+
 /* ---------- Client clips ---------- */
 function ClientClips() {
   const refs = useRef<(HTMLVideoElement | null)[]>([])
@@ -408,7 +465,10 @@ function ClientClips() {
   }
   return (
     <div className="clips" aria-labelledby="clips-title">
-      <h3 id="clips-title" className="h3">Client clips</h3>
+      <div className="sub-head">
+        <h3 id="clips-title" className="h3">Client clips</h3>
+        <span className="sub-rule" aria-hidden="true" />
+      </div>
       <p className="clips-lead">A few of the clips MASH made for a client, posted on X.</p>
       <div className="clip-grid">
         {clips.map((c, i) => (
@@ -465,9 +525,13 @@ function ProofSection({ onOpen }: { onOpen: (index: number, list: number[], trig
       <div className="wrap">
         <span className="eyebrow">Proof of Work</span>
         <h2 id="proof-title" className="h2">Work made for clients</h2>
+        <AiVideoShowcase />
         <ClientClips />
         <div className="proof-divider" aria-hidden="true" />
+        <div className="sub-head">
         <h3 id="conversations-title" className="h3">Real conversations with clients</h3>
+        <span className="sub-rule" aria-hidden="true" />
+      </div>
         <p className="lead">Screenshots of client chats, from the first inquiry to a check-in after a month. Open any one to read every message.</p>
         <div className="proof-tools">
           <p className="disclaimer glass"><ShieldCheck size={16} strokeWidth={1.9} aria-hidden="true" /> Real client conversations. Names are changed for privacy.</p>
@@ -491,7 +555,6 @@ function ProofSection({ onOpen }: { onOpen: (index: number, list: number[], trig
                 key={p.id}
                 type="button"
                 className="proof-card glass lift"
-                data-wide={filter !== 'all' ? 'true' : undefined}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
@@ -499,9 +562,9 @@ function ProofSection({ onOpen }: { onOpen: (index: number, list: number[], trig
                 onClick={(e: React.MouseEvent<HTMLButtonElement>) => onOpen(i, list, e.currentTarget)}
                 aria-label={`Open conversation: ${p.title}`}
               >
-                <div className={`proof-thumb${p.height / p.width > 1.1 ? ' tall' : ''}`}>
+                <div className="proof-thumb">
                   <img src={p.src} alt={p.alt} width={p.width} height={p.height} decoding="async" />
-                  <span className="proof-open" aria-hidden="true"><Maximize2 size={13} strokeWidth={2} /> View</span>
+                  <span className="proof-open" aria-hidden="true"><Maximize2 size={12} strokeWidth={2} /> View full chat</span>
                 </div>
                 <div className="proof-meta">
                   <span className={`badge ${p.category === 'clipping' ? 'badge-clip' : 'badge-support'}`}>{p.badge}</span>
@@ -652,6 +715,7 @@ function Connect({ onCopy, copied }: { onCopy: () => void; copied: boolean }) {
 
 /* ---------- App ---------- */
 export default function App() {
+  useSinglePlayback()
   const active = useActiveSection()
   const { copy, copied, toast } = useCopyDiscord()
   const [lb, setLb] = useState<LightboxState | null>(null)

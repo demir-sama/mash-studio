@@ -110,6 +110,16 @@ export const clips: Clip[] = [
   },
 ]
 
+export const aiVideo = {
+  src: '/assets/ai-video/musk-vs-tesla.mp4',
+  poster: '/assets/ai-video/musk-vs-tesla-poster.jpg',
+  duration: '0:43',
+  badge: 'AI Video · Cinematic 2D Anime',
+  title: 'Elon Musk vs. Nikola Tesla',
+  summary:
+    'Ultra-widescreen 2D anime showdown—mech-suit orbital strikes versus blue lightning, voiced in Japanese with full sound design.',
+}
+
 export const links = {
   x: 'https://x.com/mashmuscles',
   telegram: 'https://t.me/mashmuscles',
