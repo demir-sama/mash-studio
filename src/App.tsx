@@ -6,7 +6,6 @@ import {
   Check,
   ChevronLeft,
   ChevronRight,
-  Clapperboard,
   Copy,
   Headset,
   Maximize2,
@@ -167,46 +166,63 @@ function Nav({ active }: { active: string }) {
 function Hero({ onCopy, copied }: { onCopy: () => void; copied: boolean }) {
   return (
     <section id="overview" className="hero" aria-labelledby="hero-title">
-      <div className="wrap hero-grid">
-        <div>
-          <div className="status-pill glass enter" style={{ ['--d' as string]: '0ms' }}>
-            <span className="dot" aria-hidden="true" />
-            Open for new clients
+      <div className="wrap">
+        <div className="studio-card glass glass-heavy enter" style={{ ['--d' as string]: '0ms' }}>
+          <div className="studio-banner">
+            <picture>
+              <source srcSet="/assets/banner.webp" type="image/webp" />
+              <img
+                src="/assets/banner.jpg"
+                alt="MASH | Studio banner: Mash from Mashle, with a scar under his eye, throwing a huge punch"
+                width={1500}
+                height={500}
+                fetchPriority="high"
+                decoding="async"
+              />
+            </picture>
           </div>
-          <h1 id="hero-title" className="enter" style={{ ['--d' as string]: '100ms' }}><BrandName /></h1>
-          <p className="hero-role enter" style={{ ['--d' as string]: '200ms' }}>AI Video Creation &amp; Clipping</p>
-          <p className="hero-lines enter" style={{ ['--d' as string]: '300ms' }}>
-            <span>Ideas <span className="arrow">→</span> cinematic videos.</span>
-            <span>Long content <span className="arrow">→</span> viral clips.</span>
-          </p>
-          <p className="hero-support enter" style={{ ['--d' as string]: '400ms' }}>
-            Backed by 3+ years of customer support experience. Every client message is answered by MASH directly.
-          </p>
-          <div className="hero-actions enter" style={{ ['--d' as string]: '500ms' }}>
-            <a className="btn btn-primary" href={links.x} target="_blank" rel="noopener noreferrer">
-              <XLogo /> DM on X
-            </a>
-            <a className="btn btn-glass glass" href={links.telegram} target="_blank" rel="noopener noreferrer">
-              <Send size={17} strokeWidth={1.8} aria-hidden="true" /> Telegram
-            </a>
-            <button type="button" className="btn btn-glass glass" onClick={onCopy} aria-label={`Copy Discord username ${links.discord}`}>
-              <CopyIcon copied={copied} /> Discord
-            </button>
+          <div className="studio-body">
+            <div className="studio-avatar">
+              <div className="portrait-glow" aria-hidden="true" />
+              <div className="portrait-bezel glass glass-heavy">
+                <img src="/assets/pfp.png" alt="MASH | Studio profile picture, a cartoon character with black hair on a cream background" width={400} height={400} />
+              </div>
+            </div>
+            <div className="studio-copy">
+              <div className="studio-title-row">
+                <h1 id="hero-title"><BrandName /></h1>
+                <div className="status-pill glass">
+                  <span className="dot" aria-hidden="true" />
+                  Open for new clients
+                </div>
+              </div>
+              <p className="hero-role">AI Video Creation &amp; Clipping</p>
+              <p className="hero-lines">
+                <span>Ideas <span className="arrow">→</span> cinematic videos.</span>
+                <span>Long content <span className="arrow">→</span> viral clips.</span>
+              </p>
+              <p className="hero-support">
+                Backed by 3+ years of customer support experience. Every client message is answered by MASH directly.
+              </p>
+            </div>
+            <div className="hero-actions">
+              <a className="btn btn-primary" href={links.x} target="_blank" rel="noopener noreferrer">
+                <XLogo /> DM on X
+              </a>
+              <a className="btn btn-glass glass" href={links.telegram} target="_blank" rel="noopener noreferrer">
+                <Send size={17} strokeWidth={1.8} aria-hidden="true" /> Telegram
+              </a>
+              <button type="button" className="btn btn-glass glass" onClick={onCopy} aria-label={'Copy Discord username ' + links.discord}>
+                <CopyIcon copied={copied} /> Discord
+              </button>
+            </div>
           </div>
-        </div>
-        <div className="portrait enter" style={{ ['--d' as string]: '200ms' }}>
-          <div className="portrait-glow" aria-hidden="true" />
-          <div className="portrait-ring" aria-hidden="true" />
-          <div className="portrait-bezel glass glass-heavy">
-            <img src="/assets/pfp.png" alt="MASH | Studio profile picture, a cartoon character with black hair on a cream background" width={400} height={400} />
-          </div>
-          <span className="float-chip glass a"><Clapperboard size={15} strokeWidth={1.8} aria-hidden="true" /> AI videos</span>
-          <span className="float-chip glass b"><Scissors size={15} strokeWidth={1.8} aria-hidden="true" /> Podcast clips</span>
         </div>
       </div>
     </section>
   )
 }
+
 
 function XLogo() {
   return (
