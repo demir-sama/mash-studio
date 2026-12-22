@@ -9,6 +9,8 @@ import {
   Copy,
   Headset,
   Maximize2,
+  Moon,
+  Sun,
   Scissors,
   Send,
   ShieldCheck,
@@ -144,6 +146,38 @@ function NavLinks({ active, group }: { active: string; group: string }) {
   )
 }
 
+/* ---------- Theme toggle (persisted in localStorage as "mash-theme") ---------- */
+type Theme = 'dark' | 'light'
+
+function applyTheme(t: Theme) {
+  const d = document.documentElement
+  d.setAttribute('data-theme', t)
+  d.style.colorScheme = t
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', t === 'light' ? '#f4f5f8' : '#06080d')
+  try { localStorage.setItem('mash-theme', t) } catch { /* storage unavailable */ }
+}
+
+function ThemeToggle() {
+  const [theme, setTheme] = useState<Theme>(() =>
+    typeof document !== 'undefined' && document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark',
+  )
+  const next: Theme = theme === 'light' ? 'dark' : 'light'
+  return (
+    <button
+      type="button"
+      className="theme-toggle"
+      onClick={() => { applyTheme(next); setTheme(next) }}
+      aria-label={next === 'light' ? 'Switch to light mode' : 'Switch to dark mode'}
+      title={next === 'light' ? 'Light mode' : 'Dark mode'}
+    >
+      <span className="theme-icons" aria-hidden="true">
+        <Sun className="theme-sun" size={15} strokeWidth={1.8} />
+        <Moon className="theme-moon" size={15} strokeWidth={1.8} />
+      </span>
+    </button>
+  )
+}
+
 function Nav({ active }: { active: string }) {
   return (
     <>
@@ -154,6 +188,7 @@ function Nav({ active }: { active: string }) {
         </a>
         <div className="nav-links"><NavLinks active={active} group="top" /></div>
         <a className="btn btn-primary nav-cta" href="#connect">Work with MASH</a>
+        <ThemeToggle />
       </nav>
       <nav className="nav-bottom glass glass-heavy" aria-label="Sections">
         <NavLinks active={active} group="bottom" />

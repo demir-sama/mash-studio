@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="/assets/pfp.png" />
@@ -21,6 +21,17 @@
     <meta name="twitter:image" content="https://mashmuscles.vercel.app/assets/banner.jpg" />
     <meta name="twitter:site" content="@mashmuscles" />
     <link rel="preload" href="/fonts/Geist.ttf" as="font" type="font/ttf" crossorigin />
+    <script>
+      (function () {
+        var t = 'dark';
+        try { if (localStorage.getItem('mash-theme') === 'light') t = 'light'; } catch (e) {}
+        var d = document.documentElement;
+        d.setAttribute('data-theme', t);
+        d.style.colorScheme = t;
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m) m.setAttribute('content', t === 'light' ? '#f4f5f8' : '#06080d');
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

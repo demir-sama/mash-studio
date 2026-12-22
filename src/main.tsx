@@ -11,3 +11,6 @@ createRoot(document.getElementById('root')!).render(
     </MotionConfig>
   </StrictMode>,
 )
+
+/* enable smooth theme transitions only after first paint */
+window.addEventListener('load', () => requestAnimationFrame(() => document.documentElement.classList.add('theme-anim')))
