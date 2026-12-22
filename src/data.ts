@@ -74,6 +74,42 @@ export const proofs: Proof[] = [
   },
 ]
 
+export interface Clip {
+  id: string
+  src: string
+  poster: string
+  duration: string
+  badge: string
+  title: string
+  summary: string
+  post: string
+}
+
+export const clips: Clip[] = [
+  {
+    id: 'preparedness',
+    src: '/assets/clips/clip-preparedness.mp4',
+    poster: '/assets/clips/clip-preparedness-poster.jpg',
+    duration: '0:51',
+    badge: 'Client clip · Sponsored (#ad)',
+    title: 'Preparedness is not paranoia',
+    summary:
+      'Dr. Peter McCullough on The Steve Gruber Show makes the case that medical preparedness is being proactive about the people you love, with The Wellness Company (TWC) kit as one way to do it.',
+    post: 'https://x.com/mashmuscles/status/2128892697486168105',
+  },
+  {
+    id: 'dont-wait',
+    src: '/assets/clips/clip-dont-wait.mp4',
+    poster: '/assets/clips/clip-dont-wait-poster.jpg',
+    duration: '0:47',
+    badge: 'Client clip · Sponsored (#ad)',
+    title: "Don't wait until you get sick",
+    summary:
+      'Dr. Peter McCullough on The Steve Gruber Show on getting ahead of an emergency with The Wellness Company (TWC) Medical Emergency Kit.',
+    post: 'https://x.com/mashmuscles/status/2128830318475919798',
+  },
+]
+
 export const links = {
   x: 'https://x.com/mashmuscles',
   telegram: 'https://t.me/mashmuscles',

@@ -16,7 +16,7 @@ import {
   Sparkles,
   X as XIcon,
 } from 'lucide-react'
-import { links, proofs } from './data'
+import { clips, links, proofs } from './data'
 import type { Category } from './data'
 
 /* ---------- Ambient background with pointer parallax ---------- */
@@ -398,6 +398,63 @@ const filters: { id: Filter; label: string }[] = [
   { id: 'support', label: 'Customer Support' },
 ]
 
+/* ---------- Client clips ---------- */
+function ClientClips() {
+  const refs = useRef<(HTMLVideoElement | null)[]>([])
+  const onPlay = (i: number) => {
+    refs.current.forEach((v, j) => {
+      if (v && j !== i && !v.paused) v.pause()
+    })
+  }
+  return (
+    <div className="clips" aria-labelledby="clips-title">
+      <h3 id="clips-title" className="h3">Client clips</h3>
+      <p className="clips-lead">A few of the clips MASH made for a client, posted on X.</p>
+      <div className="clip-grid">
+        {clips.map((c, i) => (
+          <motion.article
+            key={c.id}
+            className="clip-card glass"
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-60px' }}
+            transition={{ duration: 0.5, delay: i * 0.08, ease: [0.2, 0, 0, 1] }}
+          >
+            <div className="clip-frame">
+              <video
+                ref={(el) => {
+                  refs.current[i] = el
+                }}
+                controls
+                playsInline
+                preload="metadata"
+                poster={c.poster}
+                width={1280}
+                height={720}
+                aria-label={'Client clip: ' + c.title}
+                onPlay={() => onPlay(i)}
+              >
+                <source src={c.src} type="video/mp4" />
+              </video>
+              <span className="clip-duration" aria-hidden="true">{c.duration}</span>
+            </div>
+            <div className="clip-meta">
+              <div className="clip-text">
+                <span className="badge badge-clip">{c.badge}</span>
+                <h4>{c.title}</h4>
+                <p>{c.summary}</p>
+              </div>
+              <a className="clip-x glass" href={c.post} target="_blank" rel="noopener noreferrer" aria-label={'View "' + c.title + '" on X (opens in a new tab)'}>
+                <XLogo /> View on X <ArrowUpRight size={14} strokeWidth={1.9} aria-hidden="true" />
+              </a>
+            </div>
+          </motion.article>
+        ))}
+      </div>
+    </div>
+  )
+}
+
 function ProofSection({ onOpen }: { onOpen: (index: number, list: number[], trigger: HTMLElement) => void }) {
   const [filter, setFilter] = useState<Filter>('all')
   const visible = proofs.map((p, i) => ({ p, i })).filter(({ p }) => filter === 'all' || p.category === filter)
@@ -407,7 +464,10 @@ function ProofSection({ onOpen }: { onOpen: (index: number, list: number[], trig
     <section id="proof" className="section" aria-labelledby="proof-title">
       <div className="wrap">
         <span className="eyebrow">Proof of Work</span>
-        <h2 id="proof-title" className="h2">Real conversations with clients</h2>
+        <h2 id="proof-title" className="h2">Work made for clients</h2>
+        <ClientClips />
+        <div className="proof-divider" aria-hidden="true" />
+        <h3 id="conversations-title" className="h3">Real conversations with clients</h3>
         <p className="lead">Screenshots of client chats, from the first inquiry to a check-in after a month. Open any one to read every message.</p>
         <div className="proof-tools">
           <p className="disclaimer glass"><ShieldCheck size={16} strokeWidth={1.9} aria-hidden="true" /> Real client conversations. Names are changed for privacy.</p>

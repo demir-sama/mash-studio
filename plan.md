@@ -31,3 +31,7 @@ Content sources: Lee's bio lines, the handles Lee sent, and the five client scre
 
 ## Added after Lee's request (22 Dec)
 - Disclaimer "Real client conversations. Names are changed for privacy." shown as a glass pill beside the Proof of Work filters (full width on mobile) and again in the lightbox header.
+
+## Client clips (22 Dec)
+- Added a Client clips subsection at the top of Proof of Work with the two client clips Lee shared from X (both 16:9 sponsored clips of Dr. Peter McCullough on The Steve Gruber Show for The Wellness Company). Each card: inline <video controls playsInline preload="metadata"> with the real X poster, duration pill, badge, caption-based summary, and a glass "View on X" link to the original post. Playing one pauses the other. Videos re-encoded to 1280x720 H.264/AAC with faststart (~5 MB each, down from ~16-17 MB).
+- Section heading changed to "Work made for clients"; "Real conversations with clients" kept as the subsection heading, disclaimer unchanged.
