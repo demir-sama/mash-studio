@@ -12,6 +12,7 @@ import {
   Maximize2,
   Scissors,
   Send,
+  ShieldCheck,
   Sparkles,
   X as XIcon,
 } from 'lucide-react'
@@ -408,15 +409,18 @@ function ProofSection({ onOpen }: { onOpen: (index: number, list: number[], trig
         <span className="eyebrow">Proof of Work</span>
         <h2 id="proof-title" className="h2">Real conversations with clients</h2>
         <p className="lead">Screenshots of client chats, from the first inquiry to a check-in after a month. Open any one to read every message.</p>
-        <div className="seg glass" role="group" aria-label="Filter conversations">
-          {filters.map((f) => (
-            <button key={f.id} type="button" aria-pressed={filter === f.id} onClick={() => setFilter(f.id)}>
-              {filter === f.id && (
-                <motion.span layoutId="seg-active" className="nav-indicator" transition={{ type: 'spring', duration: 0.4, bounce: 0 }} />
-              )}
-              <span style={{ position: 'relative' }}>{f.label} <span className="count">({count(f.id)})</span></span>
-            </button>
-          ))}
+        <div className="proof-tools">
+          <p className="disclaimer glass"><ShieldCheck size={16} strokeWidth={1.9} aria-hidden="true" /> Real client conversations. Names are changed for privacy.</p>
+          <div className="seg glass" role="group" aria-label="Filter conversations">
+            {filters.map((f) => (
+              <button key={f.id} type="button" aria-pressed={filter === f.id} onClick={() => setFilter(f.id)}>
+                {filter === f.id && (
+                  <motion.span layoutId="seg-active" className="nav-indicator" transition={{ type: 'spring', duration: 0.4, bounce: 0 }} />
+                )}
+                <span style={{ position: 'relative' }}>{f.label} <span className="count">({count(f.id)})</span></span>
+              </button>
+            ))}
+          </div>
         </div>
         <p className="sr-only" role="status">{visible.length} conversations shown</p>
         <div className="proof-grid">
@@ -507,6 +511,7 @@ function Lightbox({ state, onClose, onNav }: { state: LightboxState | null; onCl
               <XIcon size={19} strokeWidth={1.9} aria-hidden="true" />
             </button>
           </div>
+          <p className="lb-disclaimer"><ShieldCheck size={14} strokeWidth={1.9} aria-hidden="true" /> Real client conversations. Names are changed for privacy.</p>
           <div
             className="lb-stage"
             ref={stage}

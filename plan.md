@@ -28,3 +28,6 @@ Content sources: Lee's bio lines, the handles Lee sent, and the five client scre
 - The "View" chip covered message text at the bottom of screenshots: moved to the top-right.
 - Tall screenshots made the masonry very uneven: capped thumbnails at 520px with a bottom fade; the lightbox shows the full image.
 - Proof cards switched from CSS columns to a grid so the reading order runs left to right.
+
+## Added after Lee's request (22 Dec)
+- Disclaimer "Real client conversations. Names are changed for privacy." shown as a glass pill beside the Proof of Work filters (full width on mobile) and again in the lightbox header.
